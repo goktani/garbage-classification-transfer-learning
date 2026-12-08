@@ -83,6 +83,62 @@ weighted avg     0.9727    0.9723    0.9724      1839
 
 ---
 
+## 🧩 Pretrained Weights
+
+The fine-tuned weights are included in this repository as **`best_model.pt`** (a PyTorch `state_dict` of `tf_efficientnetv2_s`, the checkpoint with the best validation macro-F1). You can use it for inference without retraining.
+
+> **Class order** (alphabetical, index 0 → 9):
+> `battery, biological, cardboard, clothes, glass, metal, paper, plastic, shoes, trash`
+
+### Quick inference
+
+```python
+import torch, timm
+from PIL import Image
+from torchvision import transforms
+
+CLASSES = ["battery", "biological", "cardboard", "clothes", "glass",
+           "metal", "paper", "plastic", "shoes", "trash"]
+IMG_SIZE = 384
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+# 1) Build the architecture and load the weights
+model = timm.create_model("tf_efficientnetv2_s", pretrained=False, num_classes=len(CLASSES))
+model.load_state_dict(torch.load("best_model.pt", map_location=device))
+model.to(device).eval()
+
+# 2) Same preprocessing as validation/test (ImageNet normalization)
+tf = transforms.Compose([
+    transforms.Resize((IMG_SIZE, IMG_SIZE)),
+    transforms.ToTensor(),
+    transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)),
+])
+
+# 3) Predict
+img = Image.open("example.jpg").convert("RGB")
+with torch.no_grad():
+    probs = model(tf(img).unsqueeze(0).to(device)).softmax(1)[0].cpu()
+
+top = probs.topk(3)
+for score, idx in zip(top.values, top.indices):
+    print(f"{CLASSES[idx]:<12} {score:.3f}")
+```
+
+> The weights were trained with `img_size = 384`. If the file is checked in without Git LFS, note that it is roughly 80 MB (GitHub's hard limit is 100 MB per file); for larger models use [Git LFS](https://git-lfs.com/) or GitHub Releases.
+
+---
+
+## 📁 Repository Structure
+
+```
+.
+├── garbage-classification-efficientnetv2.ipynb   # full training & evaluation pipeline
+├── best_model.pt                                  # fine-tuned EfficientNetV2-S weights
+└── README.md
+```
+
+---
+
 ## 🚀 How to run
 
 ### On Kaggle (recommended)
