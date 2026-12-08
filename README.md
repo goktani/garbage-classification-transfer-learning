@@ -4,6 +4,8 @@ Fine-tuning a pretrained **EfficientNetV2-S** to classify household waste into *
 
 The whole pipeline (data caching, GPU augmentation, two-stage fine-tuning, evaluation, inference) lives in a single notebook that runs on a free Kaggle GPU.
 
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/goktani/garbage-classification-efficientnetv2-s-97-2)
+
 | | |
 |---|---|
 | **Task** | 10-class image classification |
@@ -16,7 +18,7 @@ The whole pipeline (data caching, GPU augmentation, two-stage fine-tuning, evalu
 
 ## 📦 Dataset
 
-A 10-class household garbage image dataset, featured in the paper *"Managing Household Waste Through Transfer Learning"*.
+[Garbage Classification V2](https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2) by `sumn2u`, a 10-class household garbage image dataset featured in the paper *"Managing Household Waste Through Transfer Learning"*.
 
 **Classes:** `battery`, `biological`, `cardboard`, `clothes`, `glass`, `metal`, `paper`, `plastic`, `shoes`, `trash`
 
@@ -25,7 +27,7 @@ The dataset ships in three versions: `original`, `standardized_256` and `standar
 - **Split:** stratified 70% train / 15% validation / 15% test (seed 42). The test set (1,839 images) is used only once, for the final evaluation.
 - **Imbalance:** `trash` is the rarest class, `clothes` and `glass` the largest. This is handled with class-weighted loss.
 
-> The dataset is not included in this repository. Add it to a Kaggle notebook via **Add Input**, or download it from Kaggle: `[add dataset link here]`.
+> The dataset is not included in this repository. Add it to a Kaggle notebook via **Add Input**, or download it from Kaggle: [Garbage Classification V2](https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2).
 
 ---
 
@@ -85,7 +87,7 @@ weighted avg     0.9727    0.9723    0.9724      1839
 
 ### On Kaggle (recommended)
 
-1. Import `garbage-classification-efficientnetv2.ipynb` into Kaggle (*File → Import Notebook*).
+1. Open the [Kaggle notebook](https://www.kaggle.com/code/goktani/garbage-classification-efficientnetv2-s-97-2) and click **Copy & Edit**, or import `garbage-classification-efficientnetv2.ipynb` into Kaggle (*File → Import Notebook*).
 2. Add the dataset with **Add Input**.
 3. Set *Settings → Accelerator → GPU* (T4 ×2 or P100).
 4. Run all cells. The dataset path is found automatically.
@@ -141,6 +143,8 @@ All hyperparameters are in the `CFG` class at the top of the notebook:
 
 ## 📚 Reference
 
+- Dataset: [sumn2u/garbage-classification-v2](https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2)
+- Kaggle notebook: [garbage-classification-efficientnetv2-s-97-2](https://www.kaggle.com/code/goktani/garbage-classification-efficientnetv2-s-97-2)
 - Dataset paper: *Managing Household Waste Through Transfer Learning*
 - Models: [`timm`](https://github.com/huggingface/pytorch-image-models)
 
